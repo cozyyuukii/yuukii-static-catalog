@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>yuukii. | Text-Only Catalog</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'bg': '#F2F2F2',
+                        'paper': '#FFFFFF',
+                        'ink': '#1A1A1A',
+                        'ink-dim': '#666666',
+                        'accent': '#3B82F6',
+                        'accent-soft': '#EFF6FF',
+                        'border': '#E5E5E5',
+                        'surface-hover': '#F8F8F8'
+                    },
+                    fontFamily: {
+                        'sans': ['DM Sans', 'sans-serif'],
+                        'display': ['Space Grotesk', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'subtle': '0 1px 2px rgba(0,0,0,0.05)',
+                        'float': '0 10px 30px -10px rgba(0,0,0,0.1)',
+                        'hard': '3px 3px 0px 0px #1A1A1A',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center p-4 md:p-8">
+
+    <div class="w-full max-w-[1400px] h-full max-h-[900px] bg-paper rounded-2xl shadow-float flex overflow-hidden border border-border relative">
+        
+        <aside class="w-72 bg-gray-50 border-r border-border flex flex-col z-20 shrink-0 transform transition-transform duration-300 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0" id="sidebar">
+            
+            <div class="p-6 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-ink text-white flex items-center justify-center rounded-lg shadow-hard">
+                        <span class="font-display font-bold text-xl">Y</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg leading-tight">yuukii.</h1>
+                        <p class="text-xs text-ink-dim font-medium">Text Catalog</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto custom-scrollbar px-4 pb-4">
+                <div class="mb-8">
+                    <h3 class="text-xs font-bold text-ink-dim uppercase tracking-wider mb-3 px-2">Library</h3>
+                    <nav class="space-y-1">
+                        <button onclick="app.setView('discover')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-white text-ink shadow-sm border border-border" id="nav-discover">
+                            <i class="ph-bold ph-compass text-lg"></i>
+                            Discover
+                        </button>
+                        <button onclick="app.setView('foryou')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-ink-dim hover:bg-white hover:text-ink" id="nav-foryou">
+                            <i class="ph-bold ph-sparkle text-lg"></i>
+                            For You
+                        </button>
+                        <button onclick="app.setView('library')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-ink-dim hover:bg-white hover:text-ink" id="nav-library">
+                            <i class="ph-bold ph-heart text-lg"></i>
+                            Collection
+                            <span class="ml-auto text-xs bg-gray-200 px-2 py-0.5 rounded-full hidden" id="lib-count-badge">0</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xs font-bold text-ink-dim uppercase tracking-wider mb-3 px-2">Focus</h3>
+                    <nav class="space-y-1">
+                        <button onclick="app.loadDrummingSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-orange-50 text-orange-900 hover:bg-orange-100 border border-orange-100/50">
+                            <i class="ph-bold ph-drum text-lg text-orange-500"></i>
+                            Drum Practice
+                        </button>
+                        <button onclick="app.loadChillSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-teal-50 text-teal-900 hover:bg-teal-100 border border-teal-100/50">
+                            <i class="ph-bold ph-coffee text-lg text-teal-500"></i>
+                            Chill / Lo-Fi
+                        </button>
+                        <button onclick="app.loadRandomSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-purple-50 text-purple-900 hover:bg-purple-100 border border-purple-100/50">
+                            <i class="ph-bold ph-shuffle text-lg text-purple-500"></i>
+                            Random Gems
+                        </button>
+                        <button onclick="app.loadIEMSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-blue-50 text-blue-900 hover:bg-blue-100 border border-blue-100/50">
+                            <i class="ph-bold ph-headphones text-lg text-blue-500"></i>
+                            IEM Essentials
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xs font-bold text-ink-dim uppercase tracking-wider mb-3 px-2">Indian Regional</h3>
+                    <nav class="space-y-1">
+                        <button onclick="app.loadMalayalamSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-100/50">
+                            <i class="ph-bold ph-plant text-lg text-emerald-500"></i>
+                            Malayalam
+                        </button>
+                        <button onclick="app.loadHindiSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-rose-50 text-rose-900 hover:bg-rose-100 border border-rose-100/50">
+                            <i class="ph-bold ph-music-notes-simple text-lg text-rose-500"></i>
+                            Hindi (Bollywood)
+                        </button>
+                        <button onclick="app.loadIndianFusionSet()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-100/50">
+                            <i class="ph-bold ph-guitar text-lg text-amber-500"></i>
+                            Indian Fusion
+                        </button>
+                    </nav>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between px-2 mb-3">
+                        <h3 class="text-xs font-bold text-ink-dim uppercase tracking-wider">Collections</h3>
+                    </div>
+                    <div class="space-y-1" id="genre-list">
+                        </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="fixed inset-0 bg-black/20 z-10 md:hidden hidden backdrop-blur-sm transition-opacity" id="sidebar-overlay" onclick="ui.toggleSidebar()"></div>
+
+        <main class="flex-1 flex flex-col min-w-0 bg-white relative">
+            
+            <header class="h-16 border-b border-border flex items-center justify-between px-6 sticky top-0 bg-white/90 backdrop-blur z-10">
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2 -ml-2 hover:bg-gray-100 rounded-lg" onclick="ui.toggleSidebar()">
+                        <i class="ph-bold ph-list text-xl"></i>
+                    </button>
+                    <h2 class="font-display font-bold text-xl" id="page-title">Feed</h2>
+                </div>
+
+                <div class="flex items-center gap-3 w-full max-w-md ml-auto">
+                    <div class="relative flex-1 group">
+                        <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-ink-dim group-hover:text-ink transition-colors"></i>
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Search Artists / Tracks..." 
+                            class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-transparent hover:border-border focus:border-ink rounded-lg text-sm outline-none transition-all"
+                            onkeydown="if(event.key === 'Enter') app.performSearch(this.value)"
+                        >
+                    </div>
+                    <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-border hover:bg-gray-50 transition-colors" onclick="app.refresh()" title="Refresh Feed">
+                        <i class="ph-bold ph-arrows-clockwise text-ink"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto custom-scrollbar" id="main-scroll">
+                
+                <div class="max-w-5xl mx-auto p-6 md:p-8">
+
+                    <div class="bg-ink text-white rounded-2xl p-8 mb-10 shadow-float relative overflow-hidden flex flex-col justify-center min-h-[140px]">
+                        <div class="absolute inset-0 bg-gradient-to-r from-ink to-[#2a2a2a]"></div>
+                        <div class="absolute inset-0 hero-pattern"></div>
+                        <div class="absolute right-0 top-0 w-64 h-64 bg-accent/10 rounded-full blur-[80px]"></div>
+
+                        <div class="relative z-10 flex items-center gap-4">
+                            <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm">
+                                <i class="ph-bold ph-vinyl-record text-4xl text-accent-soft"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-white/60 mb-1 block">Current View</span>
+                                <h1 class="font-display font-bold text-3xl md:text-4xl leading-tight" id="hero-genre-title">Discovery</h1>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-4 px-2 border-b border-border pb-2">
+                        <h3 class="font-display font-bold text-lg text-ink" id="list-title">Song Catalogue</h3>
+                        
+                        <div class="flex items-center gap-3 text-xs font-medium text-accent bg-accent-soft px-3 py-1.5 rounded-full">
+                            <span>Auto-Fill Active</span>
+                            <div class="flex items-end gap-0.5 h-3">
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col min-h-[400px]" id="track-list">
+                        </div>
+
+                    <div id="loader-sentinel" class="py-12 flex justify-center opacity-0 transition-opacity">
+                        <div class="flex gap-1.5">
+                            <div class="w-2 h-2 bg-ink-dim rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-ink-dim rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-ink-dim rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast">
+        <i class="ph-bold ph-check-circle text-accent"></i>
+        <span id="toast-msg">Copied to clipboard</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
